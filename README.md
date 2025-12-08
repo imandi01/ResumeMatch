@@ -1,4 +1,4 @@
-#📄 Resume–Job Skills Match Tool#
+##📄 Resume–Job Skills Match Tool##
 
 A colorful, interactive web application that compares a candidate’s resume to a job description and calculates a skills match score.
 The tool highlights overlapping skills, missing skills, and extra skills using a modern UI built with HTML, CSS, JavaScript and a Java Spring Boot REST API.
