@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Job–Resume Skills Match</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="bg-gradient"></div>
+
+<div class="app-shell">
+    <header class="app-header">
+        <div>
+            <h1>Job–Resume Skills Match</h1>
+            <p class="subtitle">
+                Paste your resume and the job description to see how well your skills align.
+            </p>
+        </div>
+        <span class="badge">Made with Java &amp; JS</span>
+    </header>
+
+    <main>
+        <section class="card">
+            <form id="matchForm">
+                <div class="field-row">
+                    <div class="field-group">
+                        <label for="resume">Your Resume</label>
+                        <textarea id="resume" rows="10"
+                                  placeholder="Paste your resume text here…
+e.g., Java, Spring Boot, REST APIs, SQL, Git, Docker, JavaScript, HTML, CSS"></textarea>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="job">Job Description</label>
+                        <textarea id="job" rows="10"
+                                  placeholder="Paste the job description here…
+e.g., Looking for a backend / full-stack engineer with Java, Spring, SQL, Git, Docker…"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn primary-btn">
+                    <span id="btnText">Analyze Match</span>
+                    <span class="btn-spinner hidden" id="btnSpinner"></span>
+                </button>
+            </form>
+        </section>
+
+        <section id="results" class="card results hidden">
+            <div class="results-header">
+                <div class="score-circle">
+                    <div class="score-inner">
+                        <span id="matchPercent">0</span>
+                        <span class="score-unit">%</span>
+                    </div>
+                </div>
+                <div class="score-text">
+                    <h2>Your Match Score</h2>
+                    <p id="scoreMessage" class="score-message">
+                        Fill in both fields and click “Analyze Match” to see how you stack up.
+                    </p>
+                </div>
+            </div>
+
+            <div class="columns">
+                <div class="col">
+                    <h3>Skills in Both ✅</h3>
+                    <p class="col-hint">These are already in your resume and the job.</p>
+                    <ul id="skillsBoth" class="pill-list"></ul>
+                </div>
+                <div class="col">
+                    <h3>Missing Skills 🎯</h3>
+                    <p class="col-hint">Consider adding these if you actually have them.</p>
+                    <ul id="skillsMissing" class="pill-list"></ul>
+                </div>
+                <div class="col">
+                    <h3>Extra Skills 🌟</h3>
+                    <p class="col-hint">Bonus skills you have that the job doesn’t list.</p>
+                    <ul id="skillsExtra" class="pill-list"></ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>Tip: Tailor your resume to each role by mirroring the most important skills.</p>
+    </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
