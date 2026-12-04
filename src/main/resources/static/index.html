@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Job–Resume Skills Match</title>
     <link rel="stylesheet" href="style.css" />
 </head>
@@ -16,7 +17,6 @@
                 Paste your resume and the job description to see how well your skills align.
             </p>
         </div>
-        <span class="badge">Made with Java &amp; JS</span>
     </header>
 
     <main>
@@ -24,30 +24,53 @@
             <form id="matchForm">
                 <div class="field-row">
                     <div class="field-group">
-                        <label for="resume">Your Resume</label>
-                        <textarea id="resume" rows="10"
-                                  placeholder="Paste your resume text here…
+                        <div class="label-row">
+                            <label for="resume">Your Resume</label>
+                            <button type="button" class="upload-btn" data-target="resume" title="Load text from a PDF, Word (.docx) or .txt file">⬆ Upload file</button>
+                        </div>
+                        <div class="drop-zone" data-target="resume">
+                            <textarea id="resume" rows="10"
+                                      placeholder="Paste your resume text, or drop a PDF / Word file here…
 e.g., Java, Spring Boot, REST APIs, SQL, Git, Docker, JavaScript, HTML, CSS"></textarea>
+                            <div class="drop-overlay">Drop file to load text</div>
+                        </div>
+                        <p class="field-status" id="resumeStatus"></p>
                     </div>
 
                     <div class="field-group">
-                        <label for="job">Job Description</label>
-                        <textarea id="job" rows="10"
-                                  placeholder="Paste the job description here…
-e.g., Looking for a backend / full-stack engineer with Java, Spring, SQL, Git, Docker…"></textarea>
+                        <div class="label-row">
+                            <label for="job">Job Description</label>
+                            <button type="button" class="upload-btn" data-target="job" title="Load text from a PDF, Word (.docx) or .txt file">⬆ Upload file</button>
+                        </div>
+                        <div class="drop-zone" data-target="job">
+                            <textarea id="job" rows="10"
+                                      placeholder="Paste the job description, or drop a file here…
+Tip: include the Requirements and Nice to have sections."></textarea>
+                            <div class="drop-overlay">Drop file to load text</div>
+                        </div>
+                        <p class="field-status" id="jobStatus"></p>
                     </div>
                 </div>
 
-                <button type="submit" class="btn primary-btn">
-                    <span id="btnText">Analyze Match</span>
-                    <span class="btn-spinner hidden" id="btnSpinner"></span>
-                </button>
+                <input type="file" id="fileInput" accept=".pdf,.docx,.txt,.md" hidden />
+
+                <p id="formError" class="form-error hidden" role="alert"></p>
+
+                <div class="actions">
+                    <button type="submit" class="btn primary-btn" id="submitBtn">
+                        <span id="btnText">Analyze Match</span>
+                        <span class="btn-spinner hidden" id="btnSpinner"></span>
+                    </button>
+                    <button type="button" class="btn ghost-btn" id="exampleBtn">Try an example</button>
+                    <button type="button" class="btn ghost-btn" id="clearBtn">Clear</button>
+                    <span class="kbd-hint">or press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Enter</kbd></span>
+                </div>
             </form>
         </section>
 
-        <section id="results" class="card results hidden">
+        <section id="results" class="card results hidden" aria-live="polite">
             <div class="results-header">
-                <div class="score-circle">
+                <div class="score-circle" id="scoreCircle">
                     <div class="score-inner">
                         <span id="matchPercent">0</span>
                         <span class="score-unit">%</span>
@@ -58,21 +81,25 @@ e.g., Looking for a backend / full-stack engineer with Java, Spring, SQL, Git, D
                     <p id="scoreMessage" class="score-message">
                         Fill in both fields and click “Analyze Match” to see how you stack up.
                     </p>
+                    <div class="breakdown" id="breakdown"></div>
                 </div>
             </div>
 
             <div class="columns">
-                <div class="col">
+                <div class="col col-both">
                     <h3>Skills in Both ✅</h3>
-                    <p class="col-hint">These are already in your resume and the job.</p>
+                    <p class="col-hint">In the job and covered by your resume, directly or through a related skill.</p>
                     <ul id="skillsBoth" class="pill-list"></ul>
                 </div>
-                <div class="col">
-                    <h3>Missing Skills 🎯</h3>
-                    <p class="col-hint">Consider adding these if you actually have them.</p>
+                <div class="col col-missing">
+                    <div class="col-title">
+                        <h3>Missing Skills 🎯</h3>
+                        <button type="button" class="copy-btn hidden" id="copyMissingBtn">Copy</button>
+                    </div>
+                    <p class="col-hint">Consider adding these if you actually have them. Required ones are listed first.</p>
                     <ul id="skillsMissing" class="pill-list"></ul>
                 </div>
-                <div class="col">
+                <div class="col col-extra">
                     <h3>Extra Skills 🌟</h3>
                     <p class="col-hint">Bonus skills you have that the job doesn’t list.</p>
                     <ul id="skillsExtra" class="pill-list"></ul>
@@ -83,6 +110,7 @@ e.g., Looking for a backend / full-stack engineer with Java, Spring, SQL, Git, D
 
     <footer class="app-footer">
         <p>Tip: Tailor your resume to each role by mirroring the most important skills.</p>
+        <p id="skillCount" class="skill-count"></p>
     </footer>
 </div>
 

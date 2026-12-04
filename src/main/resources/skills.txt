@@ -1,0 +1,115 @@
+# Skills tracked by ResumeMatch.
+# Format:  Display Name: alias, alias, ...
+# Matching is case-insensitive and on whole words, so "Java" will not match "JavaScript".
+# Spaces in an alias also match hyphens ("machine learning" matches "machine-learning").
+# Lines starting with # are ignored.
+# Add "=> Other, Skills" to say that having this skill also covers others:
+#   PostgreSQL: postgres => SQL     (a resume listing PostgreSQL also counts as knowing SQL)
+# Avoid aliases that are everyday words ("rest", "go", "spring"): they cause false matches.
+
+# --- Languages ---
+Java
+JavaScript: js, ecmascript
+TypeScript => JavaScript
+Python
+C++: cpp
+C#: csharp, c sharp
+Golang: go lang, go programming
+Rust
+Kotlin
+Swift
+Ruby
+PHP
+Scala
+R Language: r programming, rstudio
+MATLAB
+Bash: shell scripting, shell script
+SQL
+
+# --- Web ---
+HTML: html5
+CSS: css3
+React: react.js, reactjs => JavaScript
+Angular: angularjs, angular.js => JavaScript
+Vue: vue.js, vuejs => JavaScript
+Next.js: nextjs => React
+Node.js: nodejs, node => JavaScript
+Express.js: expressjs => Node.js
+Tailwind: tailwind css, tailwindcss => CSS
+Bootstrap => CSS
+jQuery => JavaScript
+REST APIs: restful, rest api, rest apis, rest services
+GraphQL
+
+# --- Backend frameworks ---
+Spring Boot: springboot => Spring Framework, Java
+Spring Framework: spring mvc, spring security, spring data => Java
+Hibernate: jpa => Java
+Django => Python
+Flask => Python
+FastAPI => Python
+.NET: dotnet, asp.net, .net core
+Ruby on Rails: rails => Ruby
+
+# --- Data ---
+PostgreSQL: postgres => SQL
+MySQL => SQL
+SQL Server: mssql, microsoft sql server => SQL
+Oracle => SQL
+MongoDB: mongo
+Redis
+Elasticsearch
+Kafka: apache kafka
+Spark: apache spark, pyspark
+Pandas => Python
+NumPy => Python
+Excel
+Tableau
+Power BI: powerbi
+
+# --- ML / AI ---
+Machine Learning: ml
+Deep Learning => Machine Learning
+TensorFlow => Python, Deep Learning
+PyTorch => Python, Deep Learning
+scikit-learn: sklearn => Python, Machine Learning
+NLP: natural language processing
+LLMs: llm, large language models
+
+# --- Cloud & DevOps ---
+AWS: amazon web services
+Azure: microsoft azure
+GCP: google cloud, google cloud platform
+Docker
+Kubernetes: k8s
+Terraform
+Ansible
+Jenkins => CI/CD
+GitHub Actions => CI/CD, GitHub
+CI/CD: ci cd, continuous integration, continuous delivery, continuous deployment
+Linux: unix
+Microservices: microservice
+
+# --- Tools & practices ---
+Git
+GitHub => Git
+Jira
+Agile: scrum, kanban
+Unit Testing: junit, jest, pytest, unit test, unit tests
+Maven => Java
+Gradle => Java
+OOP: object oriented, object oriented programming
+Data Structures
+Algorithms
+
+# --- Mobile ---
+Android
+iOS
+React Native => React
+Flutter
+
+# --- Soft skills ---
+Communication
+Leadership
+Teamwork: collaboration
+Problem Solving
